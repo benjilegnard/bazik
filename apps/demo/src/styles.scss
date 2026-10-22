@@ -1,0 +1,15 @@
+@use "@totalenergiescode/tds-design-tokens/dist/css/variables.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--tds-font-family-sans);
+  color: var(--tds-color-foreground-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

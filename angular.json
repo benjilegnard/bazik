@@ -1,0 +1,190 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "bazik": {
+      "projectType": "library",
+      "root": "libs/bazik",
+      "sourceRoot": "libs/bazik/src",
+      "prefix": "bzk",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "libs/bazik/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "libs/bazik/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "libs/bazik/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "libs/bazik/tsconfig.spec.json",
+            "include": [
+              "**/*.spec.ts",
+              "../atoms/**/*.spec.ts",
+              "../core/**/*.spec.ts"
+            ],
+            "coverageInclude": [
+              "src/**/*.ts",
+              "atoms/**/*.ts",
+              "core/**/*.ts"
+            ],
+            "coverageExclude": [
+              "**/*.spec.ts",
+              "**/*.stories.ts",
+              "**/index.ts",
+              "**/public-api.ts"
+            ],
+            "coverage": true,
+            "coverageReporters": ["lcov", "text-summary"]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "eslintConfig": "libs/bazik/eslint.config.mjs",
+            "lintFilePatterns": ["libs/bazik/**/*.ts", "libs/bazik/**/*.html"]
+          },
+          "configurations": {
+            "ci": {
+              "format": "json",
+              "outputFile": "eslint-report.json"
+            }
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "configDir": "libs/bazik/.storybook",
+            "browserTarget": "bazik:build",
+            "compodoc": false,
+            "port": 4400,
+            "styles": ["node_modules/@angular/cdk/overlay-prebuilt.css"]
+          },
+          "configurations": {
+            "ci": {
+              "quiet": true
+            }
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "libs/bazik/.storybook",
+            "browserTarget": "bazik:build",
+            "compodoc": false,
+            "outputDir": "dist/storybook/bazik",
+            "styles": ["node_modules/@angular/cdk/overlay-prebuilt.css"]
+          },
+          "configurations": {
+            "ci": {
+              "quiet": true
+            }
+          }
+        }
+      }
+    },
+    "demo": {
+      "projectType": "application",
+      "root": "apps/demo",
+      "sourceRoot": "apps/demo/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/apps/demo",
+            "browser": "apps/demo/src/main.ts",
+            "tsConfig": "apps/demo/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "apps/demo/public"
+              }
+            ],
+            "styles": ["apps/demo/src/styles.scss"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kb",
+                  "maximumError": "8kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "demo:build:production"
+            },
+            "development": {
+              "buildTarget": "demo:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "apps/demo/tsconfig.spec.json",
+            "coverage": true,
+            "coverageReporters": ["lcov", "text-summary"],
+            "setupFiles": ["apps/demo/src/setup-test.ts"]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "eslintConfig": "apps/demo/eslint.config.mjs",
+            "lintFilePatterns": ["apps/demo/**/*.ts", "apps/demo/**/*.html"]
+          },
+          "configurations": {
+            "ci": {
+              "format": "json",
+              "outputFile": "eslint-report.json"
+            }
+          }
+        }
+      }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "inlineStyle": true,
+      "inlineTemplate": true,
+      "changeDetection": "OnPush",
+      "standalone": true,
+      "displayBlock": true
+    }
+  }
+}

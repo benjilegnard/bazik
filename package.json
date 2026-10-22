@@ -1,0 +1,73 @@
+{
+  "name": "bazik",
+  "version": "0.1.0",
+  "description": "A basic simple angular components library",
+  "keywords": [
+    "angular",
+    "design-system",
+    "storybook"
+  ],
+  "license": "MIT",
+  "author": "Benjamin Legrand <benjilegnard@protonmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:benjilegnard/bazik.git"
+  },
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve demo",
+    "build": "ng build bazik",
+    "build:demo": "ng build demo",
+    "test": "ng test",
+    "lint": "ng lint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "storybook": "ng run bazik:storybook",
+    "build-storybook": "ng run bazik:build-storybook"
+  },
+  "dependencies": {
+    "@angular/cdk": "~21.2.0",
+    "@angular/common": "~21.2.0",
+    "@angular/compiler": "~21.2.0",
+    "@angular/core": "~21.2.0",
+    "@angular/forms": "~21.2.0",
+    "@angular/platform-browser": "~21.2.0",
+    "@angular/router": "~21.2.0",
+    "@catppuccin/palette": "^1.8.0",
+    "@jsverse/transloco": "^8.3.0",
+    "@jsverse/transloco-messageformat": "^8.3.0",
+    "@ngrx/signals": "^21.1.0",
+    "rxjs": "~7.8.0"
+  },
+  "devDependencies": {
+    "@angular-architects/ngrx-toolkit": "^21.0.1",
+    "@angular-devkit/build-angular": "~21.2.0",
+    "@angular-eslint/builder": "^21.2.0",
+    "@angular/build": "~21.2.0",
+    "@angular/cli": "~21.2.0",
+    "@angular/compiler-cli": "~21.2.0",
+    "@angular/language-service": "~21.2.0",
+    "@eslint/js": "^9.8.0",
+    "@storybook/addon-docs": "^10.3.3",
+    "@storybook/angular": "^10.3.3",
+    "@vitest/coverage-v8": "^4.1.5",
+    "angular-eslint": "^21.2.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^9.8.0",
+    "eslint-config-prettier": "^10.0.0",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^27.1.0",
+    "ng-packagr": "~21.2.0",
+    "oxfmt": "^0.71.0",
+    "postcss": "^8.4.5",
+    "postcss-url": "~10.1.3",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^10.3.3",
+    "tslib": "^2.3.0",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.40.0",
+    "vitest": "^4.0.8"
+  }
+}

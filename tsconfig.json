@@ -1,0 +1,24 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "bazik": ["libs/bazik/src/index.ts"],
+      "bazik/atoms": ["libs/bazik/atoms/src/index.ts"],
+      "bazik/core": ["libs/bazik/core/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

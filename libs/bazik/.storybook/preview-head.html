@@ -1,0 +1,37 @@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Default font, used by all components -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+  rel="stylesheet"
+/>
+<!-- Used for some big texts, like display-1 or display-2 -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..700;1,200..700&display=swap"
+  rel="stylesheet"
+/>
+<!-- Used for code and mono font -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..700&display=swap"
+  rel="stylesheet"
+/>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+/>
+<!-- Mirrors apps/demo/src/styles.scss so stories pick up the design-token
+     body font + color instead of Storybook's defaults. -->
+<style>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: var(--tds-font-family-sans);
+    color: var(--tds-color-foreground-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+</style>

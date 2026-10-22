@@ -1,0 +1,12 @@
+{
+  "name": "bazik",
+  "version": "0.1.0",
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/cdk": ">=21.0.0 <23.0.0",
+    "@angular/common": ">=21.0.0 <23.0.0",
+    "@angular/core": ">=21.0.0 <23.0.0",
+    "@jsverse/transloco": ">=8.3.0 <9.0.0",
+    "@ngrx/signals": ">=21.0.0 <23.0.0"
+  }
+}

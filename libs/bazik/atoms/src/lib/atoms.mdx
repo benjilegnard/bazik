@@ -1,0 +1,159 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+
+import * as DividerStories from "./divider/divider.stories";
+import * as LoaderStories from "./loader/loader.stories";
+import * as TogglerButtonStories from "./toggler-button/toggler-button.stories";
+
+<Meta title="Documentation/Atoms" />
+
+# Atoms
+
+The `evp-ui/atoms` entry point ships small, presentational primitives that
+have no business logic of their own — they only render and style.
+
+```ts
+import { Divider, Loader, TogglerButton, ToggledBy } from "evp-ui/atoms";
+```
+
+---
+
+## Divider
+
+`Divider` is a thin separator. It renders as a 1px line that picks up the
+`--tds-color-border-subtle` design token, and stretches along whichever axis
+its `direction` input selects.
+
+### Horizontal
+
+The default orientation. Fills the available width.
+
+<Canvas of={DividerStories.Horizontal} />
+
+```html
+<evp-divider />
+```
+
+### Vertical
+
+Use inside a flex/grid row to separate inline content. The host must have a
+height to be visible.
+
+<Canvas of={DividerStories.Vertical} />
+
+```html
+<div style="height: 80px; display: flex;">
+  <evp-divider direction="vertical" />
+</div>
+```
+
+---
+
+## Loader
+
+`Loader` is a spinner built on top of the `tds-icon` `progress_activity`
+glyph. It exposes two inputs:
+
+- **`label`** — optional text rendered next to the spinner with the
+  `body-1` typography variant. Omit it for an icon-only loader.
+- **`size`** — `"sm"` (default) or `"lg"`. Large doubles the icon
+  via `font-size` to stay crisp.
+
+### Default
+
+Icon-only, small size — drop-in for inline loading states.
+
+<Canvas of={LoaderStories.Default} />
+
+```html
+<evp-loader />
+```
+
+### With label
+
+Pair the spinner with a short message for full-page or section-level
+loading states.
+
+<Canvas of={LoaderStories.WithLabel} />
+
+```html
+<evp-loader label="Loading..." />
+```
+
+### Large
+
+Use for empty-state placeholders or when the loader is the dominant visual
+on the screen.
+
+<Canvas of={LoaderStories.Large} />
+
+```html
+<evp-loader label="Loading..." size="lg" />
+```
+
+---
+
+## TogglerButton
+
+`TogglerButton` is a styled button (`evp-toggler-button`) that owns a single
+piece of state — an `active` model signal — and reflects it with an `.active`
+class. It renders nothing of its own beyond its content and **does not toggle
+itself on click**: the consumer drives `active`. That keeps it composable —
+the same button can show a disclosure, open a menu, or drive an overlay.
+
+It pairs with the `ToggledBy` structural directive (`[evpToggledBy]`), which
+takes a `TogglerButton` reference and renders its template only while that
+button is `active`.
+
+### With the `[evpToggledBy]` directive
+
+The simplest case: point a `<ng-template [evpToggledBy]="...">` at a template
+reference of the button. The content mounts when the button is active and is
+destroyed when it is not.
+
+<Canvas of={TogglerButtonStories.WithToggledContent} />
+
+```html
+<button
+  evp-toggler-button
+  #toggle
+  (click)="toggle.active.set(!toggle.active())"
+>
+  Toggle content
+</button>
+<ng-template [evpToggledBy]="toggle">
+  <p>This content is shown when the button is active.</p>
+</ng-template>
+```
+
+### Without the directive — driving a CDK overlay
+
+Because `active` is just a model, you can wire it to anything. Here a click
+flips `active`, a `cdkConnectedOverlay` opens on `active()`, and a transparent
+backdrop closes it — no `[evpToggledBy]` involved.
+
+<Canvas of={TogglerButtonStories.WithOverlay} />
+
+```html
+<button
+  evp-toggler-button
+  cdkOverlayOrigin
+  #trigger="cdkOverlayOrigin"
+  [(active)]="active"
+  (click)="active = !active"
+>
+  Toggle overlay
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="active"
+  [cdkConnectedOverlayHasBackdrop]="true"
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  (backdropClick)="active = false"
+>
+  <div class="overlay-panel">
+    Overlay content rendered without the directive.
+  </div>
+</ng-template>
+```
