@@ -1,6 +1,7 @@
 {
   "name": "bazik",
   "version": "0.1.0",
+  "private": true,
   "description": "A basic simple angular components library",
   "keywords": [
     "angular",

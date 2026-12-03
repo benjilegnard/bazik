@@ -1,6 +1,20 @@
 {
   "name": "bazik",
   "version": "0.1.0",
+  "description": "A basic simple angular components library",
+  "keywords": [
+    "angular",
+    "design-system",
+    "components"
+  ],
+  "license": "MIT",
+  "author": "Benjamin Legrand <benjilegnard@protonmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/benjilegnard/bazik.git",
+    "directory": "libs/bazik"
+  },
+  "homepage": "https://benjilegnard.github.io/bazik/",
   "sideEffects": false,
   "exports": {
     "./styles/tokens.css": {
@@ -13,5 +27,9 @@
     "@angular/core": ">=21.0.0 <23.0.0",
     "@jsverse/transloco": ">=8.3.0 <9.0.0",
     "@ngrx/signals": ">=21.0.0 <23.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

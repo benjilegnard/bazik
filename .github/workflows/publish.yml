@@ -1,12 +1,13 @@
 name: Publish Package
 on:
   release:
-    types: [created]
+    types: [published]
 permissions:
   contents: read
+  # needed by npm trusted publishing (OIDC) and provenance
   id-token: write
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -17,5 +18,23 @@ jobs:
           runtime: node@26
           cache: true
           require-lockfile: true
-      # step env only: the auth config must be set on the step that publishes
-      - run: pnpm publish --no-git-checks
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check release tag matches library version
+        run: |
+          version=$(node -p "require('./libs/bazik/package.json').version")
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Release tag ${GITHUB_REF_NAME} does not match libs/bazik/package.json version ${version}"
+            exit 1
+          fi
+      - name: Lint
+        run: pnpm exec ng lint bazik
+      - name: Test
+        run: pnpm exec ng test bazik --watch=false
+      - name: Build library
+        run: pnpm exec ng build bazik
+      # npm (not pnpm) handles OIDC trusted publishing, no NPM_TOKEN needed
+      - name: Publish to npm
+        run: npm publish
+        working-directory: dist/libs/bazik

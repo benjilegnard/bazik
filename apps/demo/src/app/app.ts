@@ -10,6 +10,6 @@ import { RouterModule } from "@angular/router";
 export class App {
   protected title = "Bazik Demo";
 
-  protected navItems = [
+  protected navItems: { label: string; path: string }[] = [
   ];
 }
