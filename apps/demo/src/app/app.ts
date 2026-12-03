@@ -8,7 +8,7 @@ import { RouterModule } from "@angular/router";
   styleUrl: "./app.scss",
 })
 export class App {
-  protected title = "EVP UI Demo";
+  protected title = "Bazik Demo";
 
   protected navItems = [
   ];

@@ -4,6 +4,7 @@
   "lib": {
     "entryFile": "src/index.ts"
   },
+  "assets": ["styles/**/*.css"],
   "inlineStyleLanguage": "scss",
   "deleteDestPath": false
 }

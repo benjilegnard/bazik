@@ -13,7 +13,7 @@ export default tseslint.config(
         "error",
         {
           type: "attribute",
-          prefix: "evp",
+          prefix: "bzk",
           style: "camelCase",
         },
       ],
@@ -21,7 +21,7 @@ export default tseslint.config(
         "error",
         {
           type: "element",
-          prefix: "evp",
+          prefix: "bzk",
           style: "kebab-case",
         },
       ],

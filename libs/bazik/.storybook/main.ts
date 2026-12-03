@@ -1,5 +1,6 @@
-import type { StorybookConfig } from "@storybook/angular";
+import type { StorybookConfig } from "@storybook/angular-vite";
 import remarkGfm from "remark-gfm";
+import { mergeConfig } from "vite";
 
 const config: StorybookConfig = {
   stories: ["../**/*.@(mdx|stories.@(js|jsx|ts|tsx))"],
@@ -16,13 +17,17 @@ const config: StorybookConfig = {
     },
   ],
   framework: {
-    name: "@storybook/angular",
-    options: {},
+    name: "@storybook/angular-vite",
+    options: {
+      tsconfig: "libs/bazik/.storybook/tsconfig.json",
+      inlineStylesExtension: "scss",
+    },
   },
+  // Resolve the `bazik/*` tsconfig path aliases to source (native in Vite 8).
+  viteFinal: async (config) =>
+    mergeConfig(config, {
+      resolve: { tsconfigPaths: true },
+    }),
 };
 
 export default config;
-
-// To customize your webpack configuration you can use the webpackFinal field.
-// Check https://storybook.js.org/docs/react/builders/webpack#extending-storybooks-webpack-config
-// and https://nx.dev/recipes/storybook/custom-builder-configs

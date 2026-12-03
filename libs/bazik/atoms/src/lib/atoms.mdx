@@ -8,11 +8,11 @@ import * as TogglerButtonStories from "./toggler-button/toggler-button.stories";
 
 # Atoms
 
-The `evp-ui/atoms` entry point ships small, presentational primitives that
+The `bazik/atoms` entry point ships small, presentational primitives that
 have no business logic of their own — they only render and style.
 
 ```ts
-import { Divider, Loader, TogglerButton, ToggledBy } from "evp-ui/atoms";
+import { Divider, Loader, TogglerButton, ToggledBy } from "bazik/atoms";
 ```
 
 ---
@@ -20,7 +20,7 @@ import { Divider, Loader, TogglerButton, ToggledBy } from "evp-ui/atoms";
 ## Divider
 
 `Divider` is a thin separator. It renders as a 1px line that picks up the
-`--tds-color-border-subtle` design token, and stretches along whichever axis
+`--bzk-color-border-subtle` design token, and stretches along whichever axis
 its `direction` input selects.
 
 ### Horizontal
@@ -30,7 +30,7 @@ The default orientation. Fills the available width.
 <Canvas of={DividerStories.Horizontal} />
 
 ```html
-<evp-divider />
+<bzk-divider />
 ```
 
 ### Vertical
@@ -42,7 +42,7 @@ height to be visible.
 
 ```html
 <div style="height: 80px; display: flex;">
-  <evp-divider direction="vertical" />
+  <bzk-divider direction="vertical" />
 </div>
 ```
 
@@ -50,7 +50,7 @@ height to be visible.
 
 ## Loader
 
-`Loader` is a spinner built on top of the `tds-icon` `progress_activity`
+`Loader` is a spinner built on top of the `bzk-icon` `progress_activity`
 glyph. It exposes two inputs:
 
 - **`label`** — optional text rendered next to the spinner with the
@@ -65,7 +65,7 @@ Icon-only, small size — drop-in for inline loading states.
 <Canvas of={LoaderStories.Default} />
 
 ```html
-<evp-loader />
+<bzk-loader />
 ```
 
 ### With label
@@ -76,7 +76,7 @@ loading states.
 <Canvas of={LoaderStories.WithLabel} />
 
 ```html
-<evp-loader label="Loading..." />
+<bzk-loader label="Loading..." />
 ```
 
 ### Large
@@ -87,26 +87,26 @@ on the screen.
 <Canvas of={LoaderStories.Large} />
 
 ```html
-<evp-loader label="Loading..." size="lg" />
+<bzk-loader label="Loading..." size="lg" />
 ```
 
 ---
 
 ## TogglerButton
 
-`TogglerButton` is a styled button (`evp-toggler-button`) that owns a single
+`TogglerButton` is a styled button (`bzk-toggler-button`) that owns a single
 piece of state — an `active` model signal — and reflects it with an `.active`
 class. It renders nothing of its own beyond its content and **does not toggle
 itself on click**: the consumer drives `active`. That keeps it composable —
 the same button can show a disclosure, open a menu, or drive an overlay.
 
-It pairs with the `ToggledBy` structural directive (`[evpToggledBy]`), which
+It pairs with the `ToggledBy` structural directive (`[bzkToggledBy]`), which
 takes a `TogglerButton` reference and renders its template only while that
 button is `active`.
 
-### With the `[evpToggledBy]` directive
+### With the `[bzkToggledBy]` directive
 
-The simplest case: point a `<ng-template [evpToggledBy]="...">` at a template
+The simplest case: point a `<ng-template [bzkToggledBy]="...">` at a template
 reference of the button. The content mounts when the button is active and is
 destroyed when it is not.
 
@@ -114,13 +114,13 @@ destroyed when it is not.
 
 ```html
 <button
-  evp-toggler-button
+  bzk-toggler-button
   #toggle
   (click)="toggle.active.set(!toggle.active())"
 >
   Toggle content
 </button>
-<ng-template [evpToggledBy]="toggle">
+<ng-template [bzkToggledBy]="toggle">
   <p>This content is shown when the button is active.</p>
 </ng-template>
 ```
@@ -129,13 +129,13 @@ destroyed when it is not.
 
 Because `active` is just a model, you can wire it to anything. Here a click
 flips `active`, a `cdkConnectedOverlay` opens on `active()`, and a transparent
-backdrop closes it — no `[evpToggledBy]` involved.
+backdrop closes it — no `[bzkToggledBy]` involved.
 
 <Canvas of={TogglerButtonStories.WithOverlay} />
 
 ```html
 <button
-  evp-toggler-button
+  bzk-toggler-button
   cdkOverlayOrigin
   #trigger="cdkOverlayOrigin"
   [(active)]="active"

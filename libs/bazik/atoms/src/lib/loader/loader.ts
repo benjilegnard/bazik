@@ -1,27 +1,28 @@
 import { ChangeDetectionStrategy, Component, input } from "@angular/core";
-import {
-  IconComponent,
-  TypographyComponent,
-} from "@totalenergiescode/tds-angular";
+import { Icon } from "bazik/icons";
 
 @Component({
-  selector: "evp-loader",
-  imports: [IconComponent, TypographyComponent],
+  selector: "bzk-loader",
+  imports: [Icon],
   template: `
-    <tds-icon name="progress_activity" class="spin" size="sm" />
+    <bzk-icon name="progress_activity" class="spin" size="sm" />
     @if (label()) {
-      <span tds-typography [variant]="'body-1'">{{ label() }}</span>
+      <span class="label">{{ label() }}</span>
     }
   `,
   styles: `
     :host {
       display: flex;
       flex-direction: row;
-      gap: var(--tds-size-spacing-100);
+      gap: var(--bzk-size-spacing-100);
       align-items: center;
     }
+    .label {
+      font: var(--bzk-font-body-1);
+      color: var(--bzk-color-foreground-primary);
+    }
     :host(.lg) .spin {
-      font-size: calc(var(--tds-size-icon-sm, 1.25rem) * 2);
+      --icon-size: calc(var(--bzk-size-icon-sm) * 2);
     }
     .spin {
       animation: spin 1s linear infinite;

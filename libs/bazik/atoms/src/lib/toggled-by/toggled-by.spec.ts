@@ -8,8 +8,8 @@ import { ToggledBy } from "./toggled-by";
 @Component({
   imports: [TogglerButton, ToggledBy],
   template: `
-    <button evp-toggler-button #toggle>Toggle</button>
-    <ng-template [evpToggledBy]="toggle">
+    <button bzk-toggler-button #toggle>Toggle</button>
+    <ng-template [bzkToggledBy]="toggle">
       <div class="content">Toggled content</div>
     </ng-template>
   `,

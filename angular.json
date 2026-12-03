@@ -34,11 +34,13 @@
             "include": [
               "**/*.spec.ts",
               "../atoms/**/*.spec.ts",
+              "../icons/**/*.spec.ts",
               "../core/**/*.spec.ts"
             ],
             "coverageInclude": [
               "src/**/*.ts",
               "atoms/**/*.ts",
+              "icons/**/*.ts",
               "core/**/*.ts"
             ],
             "coverageExclude": [
@@ -65,13 +67,15 @@
           }
         },
         "storybook": {
-          "builder": "@storybook/angular:start-storybook",
+          "builder": "@storybook/angular-vite:start-storybook",
           "options": {
             "configDir": "libs/bazik/.storybook",
-            "browserTarget": "bazik:build",
-            "compodoc": false,
+            "tsConfig": "libs/bazik/.storybook/tsconfig.json",
             "port": 4400,
-            "styles": ["node_modules/@angular/cdk/overlay-prebuilt.css"]
+            "styles": [
+              "libs/bazik/styles/tokens.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css"
+            ]
           },
           "configurations": {
             "ci": {
@@ -80,13 +84,15 @@
           }
         },
         "build-storybook": {
-          "builder": "@storybook/angular:build-storybook",
+          "builder": "@storybook/angular-vite:build-storybook",
           "options": {
             "configDir": "libs/bazik/.storybook",
-            "browserTarget": "bazik:build",
-            "compodoc": false,
+            "tsConfig": "libs/bazik/.storybook/tsconfig.json",
             "outputDir": "dist/storybook/bazik",
-            "styles": ["node_modules/@angular/cdk/overlay-prebuilt.css"]
+            "styles": [
+              "libs/bazik/styles/tokens.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css"
+            ]
           },
           "configurations": {
             "ci": {
@@ -115,7 +121,10 @@
                 "input": "apps/demo/public"
               }
             ],
-            "styles": ["apps/demo/src/styles.scss"]
+            "styles": [
+              "libs/bazik/styles/tokens.css",
+              "apps/demo/src/styles.scss"
+            ]
           },
           "configurations": {
             "production": {

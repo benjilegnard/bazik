@@ -12,6 +12,7 @@
     "../src/**/*.stories.tsx",
     "../src/**/*.stories.mdx",
     "../atoms/**/*.stories.ts",
+    "../icons/**/*.stories.ts",
     "*.js",
     "*.ts"
   ]

@@ -10,17 +10,17 @@ import {
 import { TogglerButton } from "../toggler-button/toggler-button";
 
 @Directive({
-  selector: "[evpToggledBy]",
+  selector: "[bzkToggledBy]",
 })
 export class ToggledBy {
-  readonly evpToggledBy = input.required<TogglerButton>();
+  readonly bzkToggledBy = input.required<TogglerButton>();
 
   private readonly templateRef = inject(TemplateRef);
   private readonly viewContainerRef = inject(ViewContainerRef);
 
   constructor() {
     effect(() => {
-      if (this.evpToggledBy().active()) {
+      if (this.bzkToggledBy().active()) {
         this.viewContainerRef.createEmbeddedView(this.templateRef);
       } else {
         this.viewContainerRef.clear();

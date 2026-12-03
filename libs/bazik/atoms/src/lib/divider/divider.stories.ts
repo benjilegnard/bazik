@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/angular";
+import type { Meta, StoryObj } from "@storybook/angular-vite";
 import { Divider } from "./divider";
 
 const meta: Meta<Divider> = {
@@ -23,6 +23,6 @@ export const Vertical: Story = {
   args: { direction: "vertical" },
   render: (args) => ({
     props: args,
-    template: `<div style="height: 80px; display: flex;"><evp-divider [direction]="direction" /></div>`,
+    template: `<div style="height: 80px; display: flex;"><bzk-divider [direction]="direction" /></div>`,
   }),
 };

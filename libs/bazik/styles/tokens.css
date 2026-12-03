@@ -1,0 +1,89 @@
+/*
+ * bazik design tokens.
+ * Load this file once in the consuming application (global styles) so every
+ * bazik component can resolve its `--bzk-*` custom properties.
+ */
+:root {
+  /* Color: foreground */
+  --bzk-color-foreground-primary: #222429;
+  --bzk-color-foreground-secondary: rgba(0, 0, 0, 0.6);
+  --bzk-color-foreground-brand: #3360f6;
+  --bzk-color-foreground-selected: #3360f6;
+  --bzk-color-foreground-inverse: #ffffff;
+  --bzk-color-foreground-disabled: rgba(0, 0, 0, 0.3);
+
+  /* Color: background */
+  --bzk-color-background-page: #f8f8f9;
+  --bzk-color-background-field: #ffffff;
+  --bzk-color-background-selected: #3360f6;
+  --bzk-color-background-brand-default: #3360f6;
+  --bzk-color-background-brand-hover: #1f49d2;
+  --bzk-color-background-brand-active: #17359a;
+  --bzk-color-background-transparent-hover: rgba(0, 0, 0, 0.05);
+  --bzk-color-background-transparent-active: rgba(0, 0, 0, 0.1);
+  --bzk-color-background-accent-grey-subtle-default: #ecedef;
+  --bzk-color-background-accent-blue-subtle-default: #e8eefe;
+
+  /* Color: border */
+  --bzk-color-border-subtle: rgba(0, 0, 0, 0.15);
+  --bzk-color-border-default: #7098a7;
+  --bzk-color-border-hover: rgba(0, 0, 0, 0.45);
+  --bzk-color-border-brand: #3360f6;
+  --bzk-color-border-selected: #3360f6;
+  --bzk-color-border-focus: #3360f6;
+
+  /* Color: data palette */
+  --bzk-color-data-blue-400-default: #5279f7;
+  --bzk-color-data-green-400-default: #5faf00;
+  --bzk-color-data-grey-400-default: #979ca5;
+  --bzk-color-data-orange-400-default: #eb7f10;
+  --bzk-color-data-pink-400-default: #dc4e7e;
+  --bzk-color-data-purple-400-default: #9d63ec;
+  --bzk-color-data-red-400-default: #f13c3c;
+  --bzk-color-data-teal-400-default: #1baf95;
+  --bzk-color-data-yellow-400-default: #cfb603;
+
+  /* Component */
+  --bzk-component-link-color-default: #3360f6;
+
+  /* Typography */
+  --bzk-font-family-sans: Inter, sans-serif;
+  --bzk-font-weight-400: 400;
+  --bzk-font-weight-500: 500;
+  --bzk-font-weight-600: 600;
+  --bzk-font-body-1: var(--bzk-font-weight-400) 1rem/1.5rem
+    var(--bzk-font-family-sans);
+  --bzk-font-body-2: var(--bzk-font-weight-400) 0.875rem/1.25rem
+    var(--bzk-font-family-sans);
+  --bzk-font-heading-6: var(--bzk-font-weight-600) 0.875rem/1.25rem
+    var(--bzk-font-family-sans);
+
+  /* Size: spacing */
+  --bzk-size-spacing-025: 2px;
+  --bzk-size-spacing-050: 4px;
+  --bzk-size-spacing-100: 8px;
+  --bzk-size-spacing-150: 12px;
+  --bzk-size-spacing-200: 16px;
+  --bzk-size-spacing-300: 24px;
+
+  /* Size: radius */
+  --bzk-size-radius-100: 8px;
+  --bzk-size-radius-300: 24px;
+  --bzk-size-radius-rounded: 9999px;
+
+  /* Size: border */
+  --bzk-size-border-medium: 2px;
+
+  /* Size: icon */
+  --bzk-size-icon-xs: 1rem;
+  --bzk-size-icon-sm: 1.25rem;
+  --bzk-size-icon-md: 1.5rem;
+  --bzk-size-icon-lg: 2rem;
+  --bzk-size-icon-xl: 2.5rem;
+
+  /* Elevation */
+  --bzk-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  /* Misc */
+  --bzk-opacity-disabled: 0.4;
+}

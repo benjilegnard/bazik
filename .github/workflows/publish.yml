@@ -1,0 +1,21 @@
+name: Publish Package
+on:
+  release:
+    types: [created]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      # step env only: the auth config must be set on the step that publishes
+      - run: pnpm publish --no-git-checks

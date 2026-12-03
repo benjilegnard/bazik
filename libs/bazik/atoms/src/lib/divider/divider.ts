@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 
 @Component({
-  selector: "evp-divider",
+  selector: "bzk-divider",
   imports: [],
   template: ``,
   styles: `
     :host {
       display: block;
-      background: var(--tds-color-border-subtle);
+      background: var(--bzk-color-border-subtle);
     }
     :host(.horizontal) {
       width: 100%;

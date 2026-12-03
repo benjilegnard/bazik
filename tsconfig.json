@@ -17,6 +17,7 @@
     "paths": {
       "bazik": ["libs/bazik/src/index.ts"],
       "bazik/atoms": ["libs/bazik/atoms/src/index.ts"],
+      "bazik/icons": ["libs/bazik/icons/src/index.ts"],
       "bazik/core": ["libs/bazik/core/src/index.ts"]
     }
   },
