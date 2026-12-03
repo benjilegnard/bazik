@@ -7,7 +7,7 @@
     "design-system",
     "components"
   ],
-  "license": "MIT",
+  "license": "WTFPL",
   "author": "Benjamin Legrand <benjilegnard@protonmail.com>",
   "repository": {
     "type": "git",

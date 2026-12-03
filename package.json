@@ -8,7 +8,7 @@
     "design-system",
     "storybook"
   ],
-  "license": "MIT",
+  "license": "WTFPL",
   "author": "Benjamin Legrand <benjilegnard@protonmail.com>",
   "repository": {
     "type": "git",
