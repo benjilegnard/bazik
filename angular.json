@@ -35,12 +35,26 @@
               "**/*.spec.ts",
               "../atoms/**/*.spec.ts",
               "../icons/**/*.spec.ts",
+              "../tabs/**/*.spec.ts",
+              "../table/**/*.spec.ts",
+              "../map/**/*.spec.ts",
+              "../menu/**/*.spec.ts",
+              "../hateoas/**/*.spec.ts",
+              "../shell/**/*.spec.ts",
+              "../lang/**/*.spec.ts",
               "../core/**/*.spec.ts"
             ],
             "coverageInclude": [
               "src/**/*.ts",
               "atoms/**/*.ts",
               "icons/**/*.ts",
+              "tabs/**/*.ts",
+              "table/**/*.ts",
+              "map/**/*.ts",
+              "menu/**/*.ts",
+              "hateoas/**/*.ts",
+              "shell/**/*.ts",
+              "lang/**/*.ts",
               "core/**/*.ts"
             ],
             "coverageExclude": [
@@ -74,7 +88,8 @@
             "port": 4400,
             "styles": [
               "libs/bazik/styles/tokens.css",
-              "node_modules/@angular/cdk/overlay-prebuilt.css"
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
+              "node_modules/mapbox-gl/dist/mapbox-gl.css"
             ]
           },
           "configurations": {
@@ -91,7 +106,8 @@
             "outputDir": "dist/storybook/bazik",
             "styles": [
               "libs/bazik/styles/tokens.css",
-              "node_modules/@angular/cdk/overlay-prebuilt.css"
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
+              "node_modules/mapbox-gl/dist/mapbox-gl.css"
             ]
           },
           "configurations": {
@@ -123,7 +139,8 @@
             ],
             "styles": [
               "libs/bazik/styles/tokens.css",
-              "apps/demo/src/styles.scss"
+              "apps/demo/src/styles.scss",
+              "node_modules/mapbox-gl/dist/mapbox-gl.css"
             ]
           },
           "configurations": {

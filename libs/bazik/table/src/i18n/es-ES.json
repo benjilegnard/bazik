@@ -1,0 +1,20 @@
+{
+  "actions": "Acciones",
+  "loading": "Cargando...",
+  "noRows": "No hay datos para mostrar",
+  "selected": "{count, plural, one {# registro seleccionado} other {# registros seleccionados}}",
+  "showing": "{total, plural, one {Mostrando {shown} de # registro} other {Mostrando {shown} de # registros}}",
+  "pagination": {
+    "rowsPerPage": "Entradas por página:",
+    "page": "Página {current} de {total}",
+    "firstPage": "Primera página",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "lastPage": "Última página"
+  },
+  "sort": {
+    "label": "Ordenar",
+    "ascending": "Ordenar ascendente",
+    "descending": "Ordenar descendente"
+  }
+}

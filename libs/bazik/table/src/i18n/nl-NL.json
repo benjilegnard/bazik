@@ -1,0 +1,20 @@
+{
+  "actions": "Acties",
+  "loading": "Laden...",
+  "noRows": "Geen gegevens beschikbaar",
+  "selected": "{count, plural, one {# record geselecteerd} other {# records geselecteerd}}",
+  "showing": "{total, plural, one {{shown} van # record weergegeven} other {{shown} van # records weergegeven}}",
+  "pagination": {
+    "rowsPerPage": "Items per pagina:",
+    "page": "Pagina {current} van {total}",
+    "firstPage": "Eerste pagina",
+    "previousPage": "Vorige pagina",
+    "nextPage": "Volgende pagina",
+    "lastPage": "Laatste pagina"
+  },
+  "sort": {
+    "label": "Sorteren",
+    "ascending": "Oplopend sorteren",
+    "descending": "Aflopend sorteren"
+  }
+}

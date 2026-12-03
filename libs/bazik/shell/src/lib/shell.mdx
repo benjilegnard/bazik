@@ -1,0 +1,205 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+
+import * as PageStories from "./page/page.stories";
+import * as PageHeaderStories from "./page-header/page-header.stories";
+import * as PageContentStories from "./page-content/page-content.stories";
+import * as BreadcrumbsStories from "./breadcrumbs/breadcrumbs.stories";
+import * as SidePanelStories from "./side-panel/side-panel.stories";
+
+<Meta title="Documentation/Shell" />
+
+# Shell
+
+The `bazik/shell` entry point ships small, presentational primitives that
+have no business logic of their own — they only render and style.
+
+```ts
+import {
+  Page,
+  PageHeader,
+  PageContent,
+  Breadcrumbs,
+  SidePanel,
+} from "bazik/shell";
+```
+
+---
+
+## Page
+
+`Page` is a convenience wrapper that composes `PageHeader` and `PageContent`
+so a feature page only needs a single import.
+
+### Inputs
+
+- **`backArrow`** — show the back arrow in the header (default: `true`).
+- **`title`** — heading text shown in the header.
+
+### Projection slots
+
+- **`[bzk-page-breadcrumbs]`** — mark an `bzk-breadcrumbs` (or any element)
+  with this attribute to render it in the header.
+- **`[bzk-page-actions]`** — mark any element with this attribute to align it
+  on the trailing edge of the header (primary calls-to-action).
+- Anything else projected as a default child lands in the page body.
+
+### Default
+
+<Canvas of={PageStories.Default} />
+
+### With back arrow
+
+<Canvas of={PageStories.WithBackArrow} />
+
+### With breadcrumbs
+
+Mark the projected `bzk-breadcrumbs` with the `bzk-page-breadcrumbs` attribute
+so it lands in the header alongside the title.
+
+<Canvas of={PageStories.WithBreadcrumbs} />
+
+### With actions
+
+Use the `bzk-page-actions` slot for primary calls-to-action that should sit on
+the trailing edge of the header.
+
+<Canvas of={PageStories.WithActions} />
+
+### With breadcrumbs and actions
+
+Both header slots can be filled at the same time.
+
+<Canvas of={PageStories.WithBreadcrumbsAndActions} />
+
+---
+
+## PageHeader
+
+`PageHeader` is a layout primitive for top-of-page titles. It renders its
+content through `ng-content` and can optionally display a back arrow. A
+trailing `bzk-header-actions` slot is available for buttons or other actions.
+
+### Inputs
+
+- **`withBackArrow`** — enables the back arrow button.
+- **`parentPath`** — router target used by the back arrow.
+
+### Default
+
+Simple header with projected title content.
+
+<Canvas of={PageHeaderStories.Default} />
+
+### With back arrow
+
+Use this variant when users need a clear way to navigate to a parent page.
+
+<Canvas of={PageHeaderStories.WithBackArrow} />
+
+### With actions
+
+Project content with the `bzk-header-actions` attribute to render it on the
+trailing side of the header.
+
+<Canvas of={PageHeaderStories.WithActions} />
+
+---
+
+## PageContent
+
+`PageContent` is a layout primitive that wraps the main content of a page.
+It applies consistent padding and a vertical gap between projected children.
+
+### Default
+
+<Canvas of={PageContentStories.Default} />
+
+---
+
+## Breadcrumbs
+
+`Breadcrumbs` displays a trail of navigation entries. Each item must be marked
+with the `bzk-breadcrumb-entry` attribute so the component can apply separators
+and styling.
+
+### Default
+
+Typical navigation trail with links and a final current-page label.
+
+<Canvas of={BreadcrumbsStories.Default} />
+
+### Long labels
+
+Use this example to validate spacing and readability with longer text content.
+
+<Canvas of={BreadcrumbsStories.LongLabels} />
+
+### Minimal
+
+A single current-page entry, useful when you want consistent typography without
+full breadcrumb navigation.
+
+<Canvas of={BreadcrumbsStories.Minimal} />
+
+---
+
+## SidePanel
+
+`SidePanel` is a slide-in panel anchored to the trailing edge of its nearest
+positioned ancestor. It is purely presentational: toggle it through the
+two-way bindable `opened` model and project any content as the panel body. It
+slides in on open (via `@starting-style`) and slides out on close (via
+Angular's `animate.leave`).
+
+### Inputs & outputs
+
+- **`opened`** — two-way bindable open state (default: `false`).
+- **`dismissed`** — emitted when the panel is dismissed via the backdrop or the
+  close button.
+
+### Projection slots
+
+- **`[bzk-side-panel-header]`** — mark any element (e.g. an `<h2>`) with this
+  attribute to project it as the title. When present, the panel renders a
+  header row with the title and a close button; when omitted, the header row is
+  not rendered at all.
+- Anything else projected as a default child lands in the panel body.
+
+> **⚠️ The `[bzk-side-panel-header]` element must be a _direct child_ of
+> `<bzk-side-panel>`.** Content projection (`ng-content select`) only matches
+> top-level projected nodes, so wrapping it in a container breaks it — the
+> title silently falls into the body and the header row stays hidden:
+>
+> ```html
+> <!-- ❌ Won't work: nested inside a wrapper -->
+> <bzk-side-panel>
+>   <div class="my-wrapper">
+>     <h2 bzk-side-panel-header>Title</h2>
+>   </div>
+> </bzk-side-panel>
+>
+> <!-- ✅ Works: direct child -->
+> <bzk-side-panel>
+>   <h2 bzk-side-panel-header>Title</h2>
+>   <p>Body content…</p>
+> </bzk-side-panel>
+> ```
+
+### Default
+
+A panel with a title header. The close button dismisses the panel.
+
+<Canvas of={SidePanelStories.Default} />
+
+### Without header
+
+Omit the `[bzk-side-panel-header]` element and the header row (title + close
+button) is not rendered.
+
+<Canvas of={SidePanelStories.WithoutHeader} />
+
+### Toggleable
+
+Open the panel with a button and dismiss it via the close button or backdrop.
+
+<Canvas of={SidePanelStories.Toggleable} />

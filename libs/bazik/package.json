@@ -28,6 +28,9 @@
     "@jsverse/transloco": ">=8.3.0 <9.0.0",
     "@ngrx/signals": ">=21.0.0 <23.0.0"
   },
+  "optionalDependencies": {
+    "mapbox-gl": "^3.22.0"
+  },
   "publishConfig": {
     "access": "public",
     "provenance": true

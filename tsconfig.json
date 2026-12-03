@@ -18,6 +18,13 @@
       "bazik": ["libs/bazik/src/index.ts"],
       "bazik/atoms": ["libs/bazik/atoms/src/index.ts"],
       "bazik/icons": ["libs/bazik/icons/src/index.ts"],
+      "bazik/tabs": ["libs/bazik/tabs/src/index.ts"],
+      "bazik/table": ["libs/bazik/table/src/index.ts"],
+      "bazik/map": ["libs/bazik/map/src/index.ts"],
+      "bazik/menu": ["libs/bazik/menu/src/index.ts"],
+      "bazik/hateoas": ["libs/bazik/hateoas/src/index.ts"],
+      "bazik/shell": ["libs/bazik/shell/src/index.ts"],
+      "bazik/lang": ["libs/bazik/lang/src/index.ts"],
       "bazik/core": ["libs/bazik/core/src/index.ts"]
     }
   },

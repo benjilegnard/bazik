@@ -1,0 +1,20 @@
+{
+  "actions": "Aktionen",
+  "loading": "Wird geladen...",
+  "noRows": "Keine Daten verfügbar",
+  "selected": "{count, plural, one {# Datensatz ausgewählt} other {# Datensätze ausgewählt}}",
+  "showing": "{total, plural, one {{shown} von # Datensatz wird angezeigt} other {{shown} von # Datensätzen werden angezeigt}}",
+  "pagination": {
+    "rowsPerPage": "Einträge pro Seite:",
+    "page": "Seite {current} von {total}",
+    "firstPage": "Erste Seite",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "lastPage": "Letzte Seite"
+  },
+  "sort": {
+    "label": "Sortieren",
+    "ascending": "Aufsteigend sortieren",
+    "descending": "Absteigend sortieren"
+  }
+}

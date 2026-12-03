@@ -1,0 +1,446 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+
+import * as SimpleTableStories from "./simple/simple-table/simple-table.stories";
+import * as DataTableStories from "./data/data-table/data-table.stories";
+
+<Meta title="Documentation/Table" />
+
+# Table
+
+The table was created as an opinionated way of building rich data-tables in
+our applications, mainly as a free alternative to
+[ag-grid](https://www.ag-grid.com/angular-data-grid/getting-started/) with an
+angular-first API, and designed to stay lightweight while remaining
+customizable.
+
+The `bazik/table` entry point ships two layers:
+
+- **`SimpleTable`** (`SimpleTable`, `TableHeader`, `TableFooter` components):
+  style-only hosts you apply to plain `<table>`, `<thead>` and `<footer>`
+  elements. Use them when you need to build your own table layout from raw
+  HTML and CSS classes, with no opinion on data loading, selection or
+  pagination.
+- **`DataTable`**: a high-level data-driven component built on top of the
+  primitives. Pass `rows` and `displayedColumns`, project a column def per
+  column you want to render, and get the full visual (sticky header,
+  sticky checkbox column, sticky actions column, filter row, selection,
+  footer with loading spinner and record count) for free.
+
+```ts
+import { SimpleTableModule, DataTableModule } from "bazik/table";
+// or, à la carte:
+import {
+  SimpleTable,
+  TableHeader,
+  TableFooter,
+  DataTable,
+  TablePagination,
+  BzkColumnDef,
+  BzkCellDef,
+  BzkHeaderCellDef,
+  BzkFilterCellDef,
+  BzkFooterCellDef,
+  BzkRowDef,
+} from "bazik/table";
+```
+
+> ⚠️ **Setup required: Transloco + messageformat.** The table is localized with
+> [Transloco](https://jsverse.gitbook.io/transloco/) and ships its own
+> `bzkTable` translation scope. Its footer and pagination strings use ICU
+> plurals (e.g. `1 record selected` / `2 records selected`), so the host app
+> **must** initialize Transloco **and** the messageformat transpiler — without
+> the latter, ICU keys render as raw strings. In your `app.config.ts`:
+>
+> ```ts
+> import { provideTransloco } from "@jsverse/transloco";
+> import { provideTranslocoMessageformat } from "@jsverse/transloco-messageformat";
+>
+> const LANGS = ["de-DE", "en-GB", "en-US", "es-ES", "fr-FR", "it-IT", "nl-NL"];
+>
+> export const appConfig: ApplicationConfig = {
+>   providers: [
+>     provideTransloco({
+>       config: {
+>         availableLangs: LANGS,
+>         defaultLang: "en-GB",
+>         reRenderOnLangChange: true,
+>       },
+>     }),
+>     provideTranslocoMessageformat({ locales: LANGS }),
+>   ],
+> };
+> ```
+>
+> The `bzkTable` scope and its bundled translations are provided by the table
+> components themselves — you only supply the Transloco engine above. Install
+> the peer deps with
+> `npm i @jsverse/transloco @jsverse/transloco-messageformat`.
+
+> **Out of scope.** This table deliberately does **not** ship the following,
+> and won't:
+>
+> - draggable columns
+> - resizable columns
+> - cell editors
+> - client-only pagination, sorting and filtering
+> - custom styling
+>
+> If you need any of those, stick with `ag-grid`, or implement it yourself on
+> your side, not in this library.
+
+---
+
+## `SimpleTable`: primitives for a basic `<table>`
+
+The primitives are CSS-only. Each one targets a specific HTML element via
+an attribute selector and only contributes styles: no logic, no inputs,
+no outputs.
+
+| Selector                   | Goes on                              | Provides                                                                                                                                                                                                                                                               |
+| -------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `table[bzk-simple-table]`  | the `<table>` itself                 | Table reset, host border + top corner rounding, sticky header, optional `col-checkbox` / `col-actions` columns, `sticky-left` / `sticky-right`, default 160 px column min-width + body cell padding & typography, selected & hover states, `<tfoot>` chrome for totals |
+| `thead[bzk-table-header]`  | the `<thead>`                        | `tr.header-row th` chrome (background, typography, ellipsis, vertical separators via `:after`), `tr.filter-row th` (input padding)                                                                                                                                     |
+| `footer[bzk-table-footer]` | a `<footer>` element below the table | 3-column grid for `.footer-left` / `.footer-center` / `.footer-right`, loading spinner keyframes, muted footer text colors                                                                                                                                             |
+
+Pull them in together via the `SimpleTableModule` convenience bundle:
+
+```ts
+import { SimpleTableModule } from "bazik/table";
+
+@Component({
+  imports: [SimpleTableModule],
+  template: `...`,
+})
+export class MyTable {}
+```
+
+…or import each component individually if you only need one.
+
+### Basic table example
+
+The minimum styled table: `bzk-simple-table` on the `<table>` for the
+table reset, sticky header and column widths; `bzk-table-header` on the
+`<thead>` for the column-label chrome.
+
+<Canvas of={SimpleTableStories.Basic} />
+
+```ts
+import { SimpleTableModule } from "bazik/table";
+// add SimpleTableModule to your standalone component's imports
+```
+
+```html
+<table bzk-simple-table>
+  <thead bzk-table-header>
+    <tr class="header-row">
+      <th>Name</th>
+      <!-- … -->
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Alpha</td>
+      <!-- … -->
+    </tr>
+  </tbody>
+</table>
+```
+
+`bzk-simple-table` ships its own border + rounded corners, so the bare
+markup above is already a finished table, no wrapping `<div>` needed.
+Add a `<footer bzk-table-footer>` directly below when you want a
+pagination / summary row.
+
+### Filter row
+
+A second `<tr class="filter-row">` inside the same `<thead>` gives you a
+row of per-column inputs. Use the `bzk-input` directive on a plain
+`<input>` to match the table's input styling.
+
+<Canvas of={SimpleTableStories.WithFilterRow} />
+
+### Sticky columns
+
+The header is sticky out of the box; column stickiness is opt-in via
+`sticky-left` and `sticky-right`. Wrap the table in a scrolling container
+to see them pin during horizontal scroll.
+
+For the scroll to play nicely with the table's rounded corners, set up a
+`.table-wrapper` around the table that clips the overflow to the rounded
+border:
+
+```css
+.table-wrapper {
+  overflow: auto;
+  border: 1px solid var(--bzk-color-border-subtle);
+  border-radius: var(--bzk-size-radius-100);
+}
+```
+
+`overflow: auto` makes the wrapper the scroll container while
+`border-radius` keeps the corners rounded, so the scrolling content stays
+clipped inside the rounded border instead of poking past it.
+
+<Canvas of={SimpleTableStories.StickyColumns} />
+
+### Action buttons
+
+`<bzk-table-actions>` groups one or more `bzk-table-action-button`
+children (applied to either `<button>` or `<a>`) and draws a thin
+vertical separator between consecutive buttons. Pass `icon` (one of
+`visibility` / `edit` / `delete` / `more_vert` / `cancel`) and `label`
+(used as the `aria-label`).
+
+<Canvas of={SimpleTableStories.ActionButtons} />
+
+```html
+<bzk-table-actions>
+  <button
+    bzk-table-action-button
+    type="button"
+    icon="visibility"
+    label="View"
+  ></button>
+  <button
+    bzk-table-action-button
+    type="button"
+    icon="edit"
+    label="Edit"
+  ></button>
+</bzk-table-actions>
+```
+
+Drop the same markup inside a `<td class="col-actions">` to attach it to
+a row, the column already supplies `border-left` and `padding: 0`, so
+`bzk-table-actions` keeps full control of its layout.
+
+### Selected & hover states
+
+Toggle `class="selected"` on a `<tr>` to show the selected background.
+Hover any row to see the hover state (both are provided by
+`bzk-simple-table`).
+
+<Canvas of={SimpleTableStories.SelectedAndHover} />
+
+### Rounded last row (`bottomCorners`)
+
+`bzk-simple-table` rounds its **top** corners out of the box, but leaves the
+bottom edge square because a `<tfoot>` or `<footer bzk-table-footer>` usually
+owns it. For a footer-less table the square last-row cells poke past the
+host's rounded border — set `[bottomCorners]="true"` on the `<table>` to round
+the last row's outer cells to match.
+
+Leave it `false` (the default) whenever a footer follows; the footer owns the
+bottom corners in that case.
+
+<Canvas of={SimpleTableStories.BottomCorners} />
+
+```html
+<table bzk-simple-table [bottomCorners]="true">
+  <thead bzk-table-header>
+    <!-- … -->
+  </thead>
+  <tbody>
+    <!-- … -->
+  </tbody>
+</table>
+```
+
+### Full composition
+
+When you need a bespoke layout but want to keep the visual identity,
+assemble everything yourself: a flex wrapper, scroll container,
+`bzk-simple-table` for the table, `bzk-table-header` for the head, and
+`bzk-table-footer` for the bottom row.
+
+<Canvas of={SimpleTableStories.FullExample} />
+
+---
+
+## `DataTable`: the data-driven component
+
+`<bzk-data-table>` is the declarative path. Hand it `rows` and
+`displayedColumns`, then project one `<ng-container bzkColumnDef>` per
+column you want to render. Each column owns its header, body and (optional)
+filter templates. Optionally project an `<ng-template bzkRowDef>` to
+opt into a sticky right-hand actions column.
+
+The API is heavily inspired by
+`@angular/cdk`'s [`cdk-table`](https://material.angular.dev/cdk/table/overview). If you know
+`cdk-table`, you won't be lost ;)
+
+<Canvas of={DataTableStories.Basic} />
+
+```ts
+import { DataTableModule } from "bazik/table";
+// add DataTableModule to your standalone component's imports
+```
+
+```html
+<bzk-data-table
+  [rows]="rows"
+  [totalRecords]="totalRecords"
+  [displayedColumns]="['name', 'status', 'value', 'updatedAt']"
+>
+  <ng-container bzkColumnDef="name" width="200px">
+    <ng-template bzkHeaderCellDef>Name</ng-template>
+    <ng-template bzkCellDef let-row>{{ row.name }}</ng-template>
+    <ng-template bzkFilterCellDef>
+      <input bzk-input type="text" placeholder="Filter name" />
+    </ng-template>
+  </ng-container>
+  <ng-container bzkColumnDef="status">
+    <ng-template bzkHeaderCellDef>Status</ng-template>
+    <ng-template bzkCellDef let-row>{{ row.status }}</ng-template>
+  </ng-container>
+
+  <ng-template bzkRowDef let-row>
+    <bzk-table-actions>
+      <button
+        bzk-table-action-button
+        icon="visibility"
+        label="View"
+        (click)="view(row)"
+      ></button>
+      <button
+        bzk-table-action-button
+        icon="edit"
+        label="Edit"
+        (click)="edit(row)"
+      ></button>
+    </bzk-table-actions>
+  </ng-template>
+</bzk-data-table>
+```
+
+The `Row` type must include an `id: string | number`; the table uses it
+for `trackBy` and for the selection set. `displayedColumns` drives both
+which columns render and their order. Names not in the list aren't
+rendered, names without a matching `bzkColumnDef` are skipped (with a
+dev-mode warning).
+
+### Loading state
+
+`loading` is a `model()` input. Set it from anywhere and the spinner
+appears in the footer-left slot.
+
+<Canvas of={DataTableStories.Loading} />
+
+### Opting columns out
+
+Both the leading checkbox column and the trailing actions column are
+opt-out via `withCheckbox` and `withActions` (both default to `true`).
+The contents of each actions cell come from a projected
+`<ng-template bzkRowDef>`. The actions header label is customizable via
+the `actionsColumnLabel` input (defaults to `"Actions"`), so the host can feed
+in a translated string.
+
+<Canvas of={DataTableStories.WithoutCheckbox} />
+<Canvas of={DataTableStories.WithoutActions} />
+
+### Filter row
+
+The filter row renders only when `withFilter` is on **and** at least one
+column declares an `bzkFilterCellDef`. Columns without a filter template
+get an empty filter cell.
+
+<Canvas of={DataTableStories.NoFilterCells} />
+
+### Footer row
+
+Project an `<ng-template bzkFooterCellDef>` inside any column to render a
+`<tfoot>` row beneath the body. The footer row renders only when at least
+one column declares a footer template; columns without one get an empty
+footer cell. Useful for totals / summary rows.
+
+<Canvas of={DataTableStories.WithFooterCells} />
+
+### Reordering & hiding columns
+
+Change `displayedColumns` to reorder or hide columns at runtime without
+touching the column-def templates.
+
+<Canvas of={DataTableStories.ReorderedColumns} />
+
+### Sorting
+
+Sorting is opt-in. Set `[sortableColumns]="true"` on the table to enable the
+feature, then mark each column that should expose a sort affordance with
+`[sortable]="true"` on its `bzkColumnDef`. A small arrow button appears next to
+those header labels and cycles `unset → asc → desc → unset` on click. The table
+exposes the active sort as a two-way bindable `sort` signal of shape `Sort[]`
+(`{ column, direction }[]`), with a matching `sortChange` output. By default
+sorts **accumulate** across columns into an ordered array — array order is the
+sort priority. Add `[singleColumnSort]="true"` to restrict it to one active
+column at a time, where selecting a new column clears the previous one. Like
+pagination, the table only tracks and emits the sort state, applying it (server
+side or in your own code) stays your job.
+
+<Canvas of={DataTableStories.Sortable} />
+
+```html
+<bzk-data-table
+  [rows]="rows"
+  [displayedColumns]="cols"
+  [totalRecords]="totalRecords"
+  [sortableColumns]="true"
+  (sortChange)="onSort($event)"
+>
+  <ng-container bzkColumnDef="name" [sortable]="true">
+    <ng-template bzkHeaderCellDef>Name</ng-template>
+    <ng-template bzkCellDef let-row>{{ row.name }}</ng-template>
+  </ng-container>
+  <!-- column defs … -->
+</bzk-data-table>
+```
+
+`sortChange` emits the full `Sort[]` after every click, e.g.
+`[{ column: 'name', direction: 'asc' }]`, then
+`[{ column: 'name', direction: 'asc' }, { column: 'value', direction: 'desc' }]`
+as more columns are sorted, shrinking back as columns cycle to unset.
+
+Convert that `Sort[]` to a Spring Data `sort` query parameter (`string | string[]`)
+with the exported `toPageableSort` helper:
+
+```ts
+import { toPageableSort } from "bazik/table";
+
+toPageableSort(sort); // [{ column: 'name', direction: 'asc' }] → 'name,asc'
+```
+
+### Pagination
+
+`<bzk-table-pagination>` is content-projected into the footer-center
+slot. Owning the paging state stays your job: wire `pageChange` and
+`pageSizeChange` to your loader.
+
+<Canvas of={DataTableStories.WithPagination} />
+
+```html
+<bzk-data-table
+  [rows]="rows"
+  [displayedColumns]="cols"
+  [totalRecords]="totalRecords"
+>
+  <!-- column defs … -->
+  <bzk-table-pagination
+    [currentPage]="page()"
+    [totalPages]="totalPages()"
+    [pageSize]="pageSize()"
+    [totalElements]="totalRecords()"
+    (pageChange)="page.set($event)"
+    (pageSizeChange)="pageSize.set($event)"
+  />
+</bzk-data-table>
+```
+
+---
+
+## When to pick which
+
+| Use case                                                   | Pick                                                                             |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Data array → table; standard look                          | `DataTable`                                                                      |
+| Custom layout, custom selection logic, non-standard rows   | `SimpleTable` + `TableHeader` + `TableFooter`                                    |
+| Custom toolbar/footer slot but rest of the look intact     | `DataTable` + content projection in the footer                                   |
+| You only need the look, no Angular at all in your row code | `SimpleTable` + `TableHeader` + `TableFooter`, with hand-written `<tr>` / `<td>` |

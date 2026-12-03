@@ -13,6 +13,12 @@
     "../src/**/*.stories.mdx",
     "../atoms/**/*.stories.ts",
     "../icons/**/*.stories.ts",
+    "../tabs/**/*.stories.ts",
+    "../table/**/*.stories.ts",
+    "../map/**/*.stories.ts",
+    "../menu/**/*.stories.ts",
+    "../shell/**/*.stories.ts",
+    "../lang/**/*.stories.ts",
     "*.js",
     "*.ts"
   ]

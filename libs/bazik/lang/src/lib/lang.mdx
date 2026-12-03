@@ -1,0 +1,172 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+
+import * as LangSelectorStories from "./lang-selector/lang-selector.stories";
+
+<Meta title="Documentation/Lang" />
+
+# LangSelector
+
+`<bzk-lang-selector>` is a compact language picker driven by
+[Transloco](https://jsverse.gitbook.io/transloco/). It shows the active
+language as a two-letter abbreviation, opens a CDK menu listing every available
+language, and on selection it:
+
+1. calls `TranslocoService.setActiveLang(code)`,
+2. optionally persists the choice to `localStorage` (when `storageKey` is set),
+3. emits the new code through the `langChange` output.
+
+```ts
+import { LangSelector } from "bazik/lang";
+
+@Component({
+  imports: [LangSelector],
+  template: `<bzk-lang-selector />`,
+})
+export class MyHeader {}
+```
+
+The component ships its own `bzkLang` translation scope (the
+`"Choose your language"` label is bundled for all supported locales), so the
+label is translated out of the box — you only need to initialize the Transloco
+engine in your app (see [Setup](#setup-transloco) below).
+
+---
+
+## Setup: Transloco
+
+`LangSelector` needs the root Transloco engine provided by the host
+application. The `bzkLang` scope and its translations are provided by the
+component itself — you do **not** declare any label keys.
+
+Share the supported-language list with the rest of the design system by
+importing `LANGS` from the dependency-free `bazik/core` entry point instead of
+hand-maintaining the array in every app. `LANGS` is a `readonly` tuple, so
+spread it (`[...LANGS]`) where a mutable `string[]` is expected.
+
+```ts
+import { ApplicationConfig } from "@angular/core";
+import { provideTransloco } from "@jsverse/transloco";
+import { LANGS } from "bazik/core";
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideTransloco({
+      config: {
+        availableLangs: [...LANGS],
+        defaultLang: "en-GB",
+        reRenderOnLangChange: true,
+      },
+      // ...your app's own loader for app-level translations
+    }),
+  ],
+};
+```
+
+> The selector only renders a static label, so the messageformat transpiler is
+> **not** required here (unlike `bazik/table`, whose ICU plurals need it).
+> Install the peer dep with `npm i @jsverse/transloco`.
+
+---
+
+## Default
+
+The standard picker: a `"Choose your language"` label next to a pill-shaped
+trigger. Open the menu and pick a language to switch the active Transloco lang.
+
+<Canvas of={LangSelectorStories.Default} />
+
+```html
+<bzk-lang-selector />
+```
+
+---
+
+## Reversed
+
+Set `reversed` to fill the trigger button with the brand color. The label and
+the container are not changed.
+
+<Canvas of={LangSelectorStories.Reversed} />
+
+```html
+<bzk-lang-selector [reversed]="true" />
+```
+
+---
+
+## Hidden label
+
+Set `hideLabel` to drop the visible `"Choose your language"` text while keeping
+it available to assistive technology (it is visually hidden, not removed). Use
+this in tight spaces where only the trigger should show.
+
+<Canvas of={LangSelectorStories.HiddenLabel} />
+
+```html
+<bzk-lang-selector [hideLabel]="true" />
+```
+
+---
+
+## Persisting & reacting to the choice
+
+The component does not assume how your app remembers the language. Two
+complementary hooks let you wire it up:
+
+- **`storageKey`** — when provided, the selected code is written to
+  `localStorage` under this key. Leave it unset to skip persistence entirely.
+  Use a per-app key so two apps on the same origin don't clash.
+- **`langChange`** — emits the selected code on every change, so you can set a
+  cookie, call an API, or sync a router param.
+
+```html
+<bzk-lang-selector
+  storageKey="BZK_ASSET_LANG"
+  (langChange)="onLangChange($event)"
+/>
+```
+
+```ts
+onLangChange(code: string) {
+  // e.g. persist server-side, set a cookie, refresh data…
+}
+```
+
+---
+
+## Customizing the language list
+
+By default the dropdown offers `DEFAULT_LANGUAGES` (English (GB/US), Français,
+Deutsch, Español, Italiano, Dutch). Pass a `languages` array to override which
+options are shown and their display labels — for instance to restrict the app
+to a subset.
+
+<Canvas of={LangSelectorStories.RestrictedLanguages} />
+
+```ts
+import { LangSelector, type Language } from 'bazik/lang';
+
+protected readonly languages: Language[] = [
+  { code: 'en-GB', label: 'English' },
+  { code: 'fr-FR', label: 'Français' },
+];
+```
+
+```html
+<bzk-lang-selector [languages]="languages" />
+```
+
+The trigger abbreviation is derived from the active language code (the first
+two letters, upper-cased), independent of the list.
+
+---
+
+## Inputs & outputs
+
+| Name         | Kind                        | Default             | Description                                                          |
+| ------------ | --------------------------- | ------------------- | -------------------------------------------------------------------- |
+| `reversed`   | input `boolean`             | `false`             | Inverts trigger colors for brand backgrounds.                        |
+| `hideLabel`  | input `boolean`             | `false`             | Visually hides the label (kept for screen readers).                  |
+| `languages`  | input `Language[]`          | `DEFAULT_LANGUAGES` | The options shown in the dropdown.                                   |
+| `storageKey` | input `string \| undefined` | `undefined`         | `localStorage` key to persist the selection; unset = no persistence. |
+| `langChange` | output `string`             | —                   | Emits the newly selected language code.                              |

@@ -11,5 +11,10 @@ export class App {
   protected title = "Bazik Demo";
 
   protected navItems: { label: string; path: string }[] = [
+    { label: "Tabs", path: "/tabs" },
+    { label: "Table", path: "/table" },
+    { label: "Map", path: "/map" },
+    { label: "Lang", path: "/lang" },
+    { label: "Shell", path: "/shell" },
   ];
 }

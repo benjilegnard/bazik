@@ -1,0 +1,20 @@
+{
+  "actions": "Azioni",
+  "loading": "Caricamento...",
+  "noRows": "Nessun dato da visualizzare",
+  "selected": "{count, plural, one {# record selezionato} other {# record selezionati}}",
+  "showing": "{total, plural, one {Visualizzazione di {shown} di # record} other {Visualizzazione di {shown} di # record}}",
+  "pagination": {
+    "rowsPerPage": "Voci per pagina:",
+    "page": "Pagina {current} di {total}",
+    "firstPage": "Prima pagina",
+    "previousPage": "Pagina precedente",
+    "nextPage": "Pagina successiva",
+    "lastPage": "Ultima pagina"
+  },
+  "sort": {
+    "label": "Ordina",
+    "ascending": "Ordina crescente",
+    "descending": "Ordina decrescente"
+  }
+}

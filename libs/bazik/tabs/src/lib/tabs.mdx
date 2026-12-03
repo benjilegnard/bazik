@@ -1,0 +1,141 @@
+import { Meta, Canvas, Story, Source } from "@storybook/addon-docs/blocks";
+
+import * as TabButtonStories from "./tab-button/tab-button.stories";
+import * as TabsStories from "./tabs/tabs.stories";
+
+<Meta title="Documentation/Tabs" />
+
+# Tabs
+
+The `bazik/tabs` entry point ships three primitives that compose into
+accessible tab navigation:
+
+- **`TabButton`** — a low-level visual primitive that styles any `<button>` or
+  `<a>` as a tab. Use it when you need to bind tabs to your own state, or to
+  routing.
+- **`Tabs` + `TabPanel`** — a high-level declarative tabs container that
+  follows the [WAI-ARIA Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/),
+  including roving `tabindex`, arrow-key navigation, and `Home`/`End` jumps.
+
+```ts
+import { TabButton, TabPanel, Tabs } from "bazik/tabs";
+```
+
+---
+
+## TabButton
+
+`TabButton` is an attribute-style primitive that you apply to a `<button>`,
+an `<a>`, or its own `<bzk-tab-button>` element. It only adds visuals and
+states (`active`, `disabled`); selection logic and routing stay in your
+hands.
+
+### As a button
+
+Use the button form when tab selection is local UI state — typical for
+single-page tabs that don't change the URL.
+
+<Canvas of={TabButtonStories.AsButton} />
+
+The active state is opt-in via the `.active` class:
+
+<Canvas of={TabButtonStories.AsButtonActive} />
+
+`disabled` is honoured natively:
+
+<Canvas of={TabButtonStories.AsButtonDisabled} />
+
+### As a link
+
+Use the anchor form for tabs that are driven by URL fragments or external
+navigation:
+
+<Canvas of={TabButtonStories.AsLink} />
+
+The same `.active` and `.disabled` classes apply:
+
+<Canvas of={TabButtonStories.AsLinkActive} />
+<Canvas of={TabButtonStories.AsLinkDisabled} />
+
+### With Angular Router
+
+Pair `TabButton` with `routerLink` and `routerLinkActive="active"` to drive
+tabs from the router. This is the pattern to use when each tab maps to its
+own route (e.g. `/asset/:id/overview`, `/asset/:id/locations`):
+
+<Canvas of={TabButtonStories.AsRouterLink} />
+
+```html
+<a
+  bzk-tab-button
+  routerLink="/overview"
+  routerLinkActive="active"
+  [routerLinkActiveOptions]="{ exact: true }"
+>
+  Overview
+</a>
+<a bzk-tab-button routerLink="/locations" routerLinkActive="active">
+  Locations
+</a>
+```
+
+`routerLinkActive` toggles the same `active` class the visual primitive
+already understands, so no extra wiring is required.
+
+---
+
+## Tabs + TabPanel
+
+`<bzk-tabs>` is the declarative path. Project one `<bzk-tab-panel label="...">`
+per tab; `Tabs` discovers them via `contentChildren`, renders one
+`TabButton` per panel, and shows the active panel's content via
+`*ngTemplateOutlet`.
+
+<Canvas of={TabsStories.Basic} />
+
+```html
+<bzk-tabs>
+  <bzk-tab-panel label="Overview">
+    <p>Overview of the asset.</p>
+  </bzk-tab-panel>
+  <bzk-tab-panel label="Locations">
+    <p>List of locations served by the asset.</p>
+  </bzk-tab-panel>
+  <bzk-tab-panel label="Stations">
+    <p>Stations attached to this asset.</p>
+  </bzk-tab-panel>
+</bzk-tabs>
+```
+
+### Long labels
+
+Labels can be arbitrary strings; the tab strip lays them out in a flex row.
+
+<Canvas of={TabsStories.LongLabels} />
+
+### Accessibility
+
+`Tabs` implements the [WAI-ARIA Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/):
+
+| Attribute / behaviour                               | Where it lives                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------- |
+| `role="tablist"`                                    | the tab strip container                                           |
+| `role="tab"`                                        | every rendered `TabButton`                                        |
+| `aria-selected`                                     | reflects the active tab                                           |
+| `aria-controls` / `aria-labelledby`                 | bidirectional id link between tab and panel                       |
+| Roving `tabindex` (`0` on active, `-1` on the rest) | so `Tab` lands on the active tab and never traps inside the strip |
+| `role="tabpanel"` + `tabindex="0"`                  | active panel is itself focusable                                  |
+
+Keyboard handling on the tab strip:
+
+- `ArrowRight` / `ArrowLeft` — move and activate, wrapping around
+- `Home` / `End` — jump to first / last tab
+- `Tab` — leaves the strip and lands on the active panel
+
+### When to pick which
+
+| Use case                                  | Pick                         |
+| ----------------------------------------- | ---------------------------- |
+| Tabs are routes (URL changes per tab)     | `TabButton` + `routerLink`   |
+| Tabs are local UI state, fully accessible | `Tabs` + `TabPanel`          |
+| Custom layout, custom selection logic     | `TabButton` + your own state |

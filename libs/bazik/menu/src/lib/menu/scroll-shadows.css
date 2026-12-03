@@ -1,0 +1,31 @@
+/* scroll shadows — adds top/bottom inset shadows that appear only when scrollable */
+.scroll-shadows {
+  --_scroll-shadow-color: var(--scroll-shadow-color, rgba(0, 0, 0, 0.2));
+  --_scroll-shadow-size: var(--scroll-shadow-size, 14px);
+  --_scroll-shadow-cover-size: var(--scroll-shadow-cover-size, 40px);
+  --_scroll-shadow-bg: var(--scroll-shadow-bg, white);
+
+  overflow: auto;
+
+  background:
+    /* cover TOP — moves with content, hides shadow when at top */
+    linear-gradient(var(--_scroll-shadow-bg) 30%, transparent) center top / 100%
+      var(--_scroll-shadow-cover-size) no-repeat local,
+    /* cover BOTTOM — moves with content, hides shadow when at bottom */
+    linear-gradient(transparent, var(--_scroll-shadow-bg) 70%) center bottom /
+      100% var(--_scroll-shadow-cover-size) no-repeat local,
+    /* shadow TOP — fixed to container */
+    radial-gradient(
+        farthest-side at 50% 0,
+        var(--_scroll-shadow-color),
+        transparent
+      )
+      center top / 100% var(--_scroll-shadow-size) no-repeat scroll,
+    /* shadow BOTTOM — fixed to container */
+    radial-gradient(
+        farthest-side at 50% 100%,
+        var(--_scroll-shadow-color),
+        transparent
+      )
+      center bottom / 100% var(--_scroll-shadow-size) no-repeat scroll;
+}
